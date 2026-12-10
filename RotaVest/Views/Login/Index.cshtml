@@ -1,0 +1,75 @@
+﻿@model RotaVest.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-page">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <h1 class="h3 text-center mb-4">Login</h1>
+
+                        @if (TempData["MensagemSucesso"] != null)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                @TempData["MensagemSucesso"]
+                            </div>
+                        }
+
+                        <form asp-controller="Login" asp-action="Index" method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label">E-mail</label>
+                                <input asp-for="Email" type="email" class="form-control"
+                                       autocomplete="username" placeholder="Digite o seu email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Senha" class="form-label">Senha</label>
+                                <input asp-for="Senha" type="password" class="form-control"
+                                       autocomplete="current-password" placeholder="Digite a sua senha" />
+                                <span asp-validation-for="Senha" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Entrar
+                            </button>
+
+                            <p class="text-center mt-3 mb-0">
+                                Não possui uma conta?
+                                <a asp-controller="Cadastro" asp-action="Index">
+                                    Criar conta
+                                </a>
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

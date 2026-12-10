@@ -1,0 +1,70 @@
+@model RotaVest.ViewModels.ResultadoQuestaoViewModel
+
+@{
+    ViewData["Title"] = "Resultado da questão";
+}
+
+<div class="container py-5 question-page">
+
+    <div class="card question-card shadow-sm">
+
+        <div class="card-body p-4">
+
+            @if (Model.Acertou)
+            {
+                <div class="alert alert-success">
+                    <h1 class="h4 mb-1">Resposta correta!</h1>
+                    <p class="mb-0">
+                        Parabéns! Você acertou a questão.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    <h1 class="h4 mb-1">Resposta incorreta!</h1>
+                    <p class="mb-0">
+                        Não foi dessa vez. Confira a resolução abaixo.
+                    </p>
+                </div>
+            }
+
+            <div class="mb-4">
+                <h2 class="h5">Enunciado</h2>
+                <div class="question-summary">
+                    <p class="mb-0">@Model.Enunciado</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h2 class="h5">Sua resposta</h2>
+                <div class="question-summary">
+                    @Model.AlternativaSelecionada
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h2 class="h5">Resposta correta</h2>
+                <div class="border border-success rounded p-3">
+                    <span class="text-success fw-semibold">
+                        @Model.AlternativaCorreta
+                    </span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h2 class="h5">Explicação</h2>
+                <div class="question-summary">
+                    @Model.Explicacao
+                </div>
+            </div>
+
+            <button type="button" onclick="history.back()" class="btn btn-secondary">
+                Voltar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

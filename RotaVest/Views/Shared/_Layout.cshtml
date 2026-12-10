@@ -1,0 +1,65 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RotaVest.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark rv-navbar">
+            <div class="container">
+                <a class="navbar-brand rv-brand" asp-controller="Home" asp-action="Index">
+                    <span class="rv-brand-icon">R</span>
+                    <span><strong>RotaVest</strong><small>Seu caminho até a aprovação</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarRotaVest" aria-controls="navbarRotaVest" aria-expanded="false" aria-label="Abrir navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarRotaVest">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        @if (Context.Session.GetInt32("UsuarioId").HasValue)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Início</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Disciplina" asp-action="Index">Disciplinas</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Historico" asp-action="Index">Histórico</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Perfil" asp-action="Index">Perfil</a></li>
+                            <li class="nav-item">
+                                <form asp-controller="Login" asp-action="Sair" method="post" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-nav-exit">Sair</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Login" asp-action="Index">Entrar</a></li>
+                            <li class="nav-item"><a class="btn btn-nav-signup" asp-controller="Cadastro" asp-action="Index">Criar conta</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="rv-main">
+        @RenderBody()
+    </main>
+
+    <footer class="rv-footer text-center">
+        <div class="container">
+            &copy; 2026 - RotaVest | Desenvolvimento de Sistemas 3 DS-PI
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

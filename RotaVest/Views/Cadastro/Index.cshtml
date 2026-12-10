@@ -1,0 +1,71 @@
+﻿@model RotaVest.ViewModels.CadastroViewModel
+
+@{
+    ViewData["Title"] = "Criar conta";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h1 class="h3 text-center mb-4">Formulário de Cadastro</h1>
+
+                <form asp-controller="Cadastro" asp-action="Index" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nome" class="form-label">Nome completo</label>
+                        <input asp-for="Nome" class="form-control"
+                               autocomplete="name" placeholder="Digite o seu nome" />
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">E-mail</label>
+                        <input asp-for="Email" type="email" class="form-control"
+                               autocomplete="email" placeholder="Digite o seu e-mail" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Senha" class="form-label">Senha</label>
+                        <input asp-for="Senha" type="password" class="form-control"
+                               autocomplete="new-password" placeholder="Digite sua senha" />
+                        <span asp-validation-for="Senha" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarSenha" class="form-label">
+                            Confirmar senha
+                        </label>
+                        <input asp-for="ConfirmarSenha" type="password"
+                               class="form-control" autocomplete="new-password" placeholder="Confirme a sua senha" />
+                        <span asp-validation-for="ConfirmarSenha"
+                              class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Criar conta
+                    </button>
+
+                    <p class="text-center mt-3 mb-0">
+                        Já possui uma conta?
+                        <a asp-controller="Login" asp-action="Index">
+                            Entrar
+                        </a>
+                    </p>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

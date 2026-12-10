@@ -1,0 +1,256 @@
+﻿@model RotaVest.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Meu desempenho";
+
+    int percentual = Math.Clamp(
+        (int)Math.Round(Model.TaxaAcerto), 0, 100
+    );
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1 class="h2">Olá, @Model.NomeUsuario!</h1>
+        <p class="text-muted">
+            Acompanhe seu desempenho e sua evolução nos estudos.
+        </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Questões respondidas</h2>
+                    <p class="display-6 mb-0">@Model.TotalTentativas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Acertos</h2>
+                    <p class="display-6 text-success mb-0">@Model.Acertos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Erros</h2>
+                    <p class="display-6 text-danger mb-0">@Model.Erros</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Taxa de acerto</h2>
+                    <p class="display-6 mb-0">
+                        @Model.TaxaAcerto.ToString("F1")%
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h2 class="h5 mb-3">Seu aproveitamento geral</h2>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Taxa de acerto</span>
+                <strong>@Model.TaxaAcerto.ToString("F1")%</strong>
+            </div>
+
+            <div class="progress" style="height: 12px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: @(percentual)%"
+                     aria-valuenow="@percentual"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="mb-4">
+
+        <h2 class="h4 mb-3">Desempenho por disciplina</h2>
+
+        @if (Model.DesempenhoPorDisciplina != null &&
+             Model.DesempenhoPorDisciplina.Any())
+        {
+            <div class="row g-3">
+
+                @foreach (var desempenho in Model.DesempenhoPorDisciplina)
+                {
+                    var percentualDisciplina = Math.Clamp(
+                        (int)Math.Round(desempenho.TaxaAcerto), 0, 100
+                    );
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h3 class="h5 mb-3">
+                                    @desempenho.NomeDisciplina
+                                </h3>
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Taxa de acerto</span>
+                                    <strong>
+                                        @desempenho.TaxaAcerto.ToString("F1")%
+                                    </strong>
+                                </div>
+
+                                <div class="progress mb-3" style="height: 10px;">
+                                    <div class="progress-bar bg-success"
+                                         role="progressbar"
+                                         style="width: @(percentualDisciplina)%"
+                                         aria-valuenow="@percentualDisciplina"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                Você ainda não possui tentativas suficientes para apresentar
+                seu desempenho por disciplina.
+            </div>
+        }
+
+    </div>
+    
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-2">Evolução dos últimos sete dias</h2>
+
+            <p class="text-muted small mb-4">
+                Acompanhe a quantidade de questões respondidas e seus resultados diariamente.
+            </p>
+
+            @if (Model.EvolucaoSemanal != null && Model.EvolucaoSemanal.Any())
+            {
+                int maiorVolume = Model.EvolucaoSemanal.Max(d => d.TotalTentativas);
+
+                @foreach (var dia in Model.EvolucaoSemanal)
+                {
+                    int larguraAcertos = maiorVolume > 0
+                        ? (int)Math.Round((double)dia.Acertos / maiorVolume * 100)
+                        : 0;
+
+                    int larguraErros = maiorVolume > 0
+                        ? (int)Math.Round((double)dia.Erros / maiorVolume * 100)
+                        : 0;
+
+                    <div class="mb-4">
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+
+                            <strong>
+                                @dia.Data.ToString("dd/MM")
+                            </strong>
+
+                            @if (dia.TotalTentativas > 0)
+                            {
+                                <span class="small text-muted">
+                                    @dia.TotalTentativas questões ·
+                                    @dia.TaxaAcerto.ToString("F1")% de acerto
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="small text-muted">
+                                    Sem atividade
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="progress" style="height: 18px;">
+
+                            <div class="progress-bar bg-success"
+                                 role="progressbar"
+                                 style="width: @(larguraAcertos)%"
+                                 aria-label="Acertos: @dia.Acertos">
+                            </div>
+
+                            <div class="progress-bar bg-danger"
+                                 role="progressbar"
+                                 style="width: @(larguraErros)%"
+                                 aria-label="Erros: @dia.Erros">
+                            </div>
+
+                        </div>
+
+                        @if (dia.TotalTentativas > 0)
+                        {
+                            <div class="d-flex gap-3 mt-1 small text-muted">
+                                <span>
+                                    <span class="text-success fw-semibold">●</span>
+                                    @dia.Acertos acertos
+                                </span>
+
+                                <span>
+                                    <span class="text-danger fw-semibold">●</span>
+                                    @dia.Erros erros
+                                </span>
+                            </div>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Ainda não existem dados para apresentar.
+                </p>
+            }
+
+            <div class="d-flex gap-3 mt-3 small text-muted">
+                <span>
+                    <span class="text-success fw-semibold">●</span>
+                    Acertos
+                </span>
+
+                <span>
+                    <span class="text-danger fw-semibold">●</span>
+                    Erros
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    @if (Model.TotalTentativas == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            <h2 class="h5">Comece sua preparação!</h2>
+            <p class="mb-0">
+                Você ainda não respondeu nenhuma questão.
+                Assim que começar a resolver exercícios,
+                seus indicadores aparecerão aqui.
+            </p>
+        </div>
+    }
+</div>

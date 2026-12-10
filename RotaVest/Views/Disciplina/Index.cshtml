@@ -1,0 +1,95 @@
+﻿@model List<RotaVest.Models.AreaConhecimento>
+
+@{
+    ViewData["Title"] = "Disciplinas";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1 class="h2">Áreas de conhecimento</h1>
+        <p class="text-muted">
+            Explore as disciplinas disponíveis e organize sua preparação.
+        </p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Nenhuma área de conhecimento foi cadastrada.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var area in Model)
+            {
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h2 class="h5 mb-2">@area.Nome</h2>
+
+                            <p class="text-muted small">
+                                @area.Descricao
+                            </p>
+
+                            <hr />
+
+                            <h3 class="h6 mb-3">Disciplinas</h3>
+
+                            @if (area.Disciplinas.Any())
+                            {
+                                <div class="list-group list-group-flush">
+
+                                    @foreach (var disciplina in area.Disciplinas.OrderBy(d => d.Nome))
+                                    {
+                                        <div class="list-group-item px-0" id="disciplina-@disciplina.Id">
+
+                                            <div class="d-flex justify-content-between align-items-center gap-2">
+
+                                                <div>
+                                                    <div class="fw-semibold">
+                                                        @disciplina.Nome
+                                                    </div>
+
+                                                    <small class="text-muted">
+                                                        @disciplina.Descricao
+                                                    </small>
+                                                </div>
+
+                                                <a asp-controller="Conteudo"
+                                                   asp-action="Index"
+                                                   asp-route-disciplinaId="@disciplina.Id"
+                                                   class="btn btn-outline-primary btn-sm">
+                                                    Estudar
+                                                </a>
+
+                                            </div>
+
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted small mb-0">
+                                    Nenhuma disciplina cadastrada nesta área.
+                                </p>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

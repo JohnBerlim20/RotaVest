@@ -1,0 +1,258 @@
+﻿@model RotaVest.ViewModels.PerfilViewModel
+
+@{
+    ViewData["Title"] = "Meu perfil";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1 class="h2">Meu perfil</h1>
+        <p class="text-muted">
+            Gerencie suas informações pessoais e a segurança da sua conta.
+        </p>
+    </div>
+
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["MensagemSucesso"]
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 mb-2">Informações pessoais</h2>
+
+                    <p class="text-muted small mb-4">
+                        Atualize seu nome e endereço de e-mail.
+                    </p>
+
+                    <form asp-controller="Perfil"
+                          asp-action="Editar"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Edicao.Nome" class="form-label">
+                                Nome
+                            </label>
+
+                            <input asp-for="Edicao.Nome"
+								   placeholder="Digite seu nome completo"
+                                   class="form-control"
+                                   autocomplete="name" />
+
+                            <span asp-validation-for="Edicao.Nome"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Edicao.Email" class="form-label">
+                                E-mail
+                            </label>
+
+                            <input asp-for="Edicao.Email"
+                                   type="email"
+                                   placeholder="Digite seu e-mail"
+                                   class="form-control"
+                                   autocomplete="email" />
+
+                            <span asp-validation-for="Edicao.Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Salvar alterações
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 mb-2">Segurança</h2>
+
+                    <p class="text-muted small mb-4">
+                        Altere sua senha para manter sua conta protegida.
+                    </p>
+
+                    <form asp-controller="Perfil"
+                          asp-action="AlterarSenha"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="AlteracaoSenha.SenhaAtual"
+                                   class="form-label">
+                                Senha
+                            </label>
+
+                            <input asp-for="AlteracaoSenha.SenhaAtual"
+                                   type="password"
+                                   placeholder="Digite sua senha atual"
+                                   class="form-control"
+                                   autocomplete="current-password" />
+
+                            <span asp-validation-for="AlteracaoSenha.SenhaAtual"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AlteracaoSenha.NovaSenha"
+                                   class="form-label">
+                                Nova senha
+                            </label>
+
+                            <input asp-for="AlteracaoSenha.NovaSenha"
+                                   type="password"
+                                   placeholder="Digite sua nova senha"
+                                   class="form-control"
+                                   autocomplete="new-password" />
+
+                            <span asp-validation-for="AlteracaoSenha.NovaSenha"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="AlteracaoSenha.ConfirmarNovaSenha"
+                                   class="form-label">
+                                Confirmar nova senha
+                            </label>
+
+                            <input asp-for="AlteracaoSenha.ConfirmarNovaSenha"
+                                   type="password"
+                                   placeholder="Confirme a nova senha"
+                                   class="form-control"
+                                   autocomplete="new-password" />
+
+                            <span asp-validation-for="AlteracaoSenha.ConfirmarNovaSenha"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Alterar senha
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-danger mt-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 text-danger mb-2">Zona de perigo</h2>
+
+            <p class="text-muted">
+                A exclusão da conta é permanente. Seus dados cadastrais e
+                histórico de tentativas serão removidos do sistema.
+                Essa operação não poderá ser desfeita.
+            </p>
+
+            <form asp-controller="Perfil"
+                  asp-action="ExcluirConta"
+                  method="post"
+                  onsubmit="return confirm('Tem certeza de que deseja excluir definitivamente sua conta? Essa operação não poderá ser desfeita.');">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row align-items-end g-3">
+
+                    <div class="col-md-5">
+
+                        <label asp-for="ExclusaoConta.SenhaAtual"
+                               class="form-label">
+                            Senha
+                        </label>
+
+                        <input asp-for="ExclusaoConta.SenhaAtual"
+                               type="password"
+                               placeholder="Digite sua senha atual"
+                               class="form-control"
+                               autocomplete="current-password" />
+
+                        <span asp-validation-for="ExclusaoConta.SenhaAtual"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label asp-for="ExclusaoConta.Confirmacao"
+                               class="form-label">
+                            Digite EXCLUIR para confirmar
+                        </label>
+
+                        <input asp-for="ExclusaoConta.Confirmacao"
+                               class="form-control"
+                               autocomplete="off"
+                               placeholder="EXCLUIR" />
+
+                        <span asp-validation-for="ExclusaoConta.Confirmacao"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <button type="submit"
+                                class="btn btn-danger w-100">
+                            Excluir minha conta
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Voltar ao início
+        </a>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

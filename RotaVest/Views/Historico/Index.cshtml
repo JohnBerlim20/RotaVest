@@ -1,0 +1,103 @@
+﻿@model List<RotaVest.Models.Tentativa>
+
+@{
+    ViewData["Title"] = "Meu histórico";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1 class="h2">Meu histórico</h1>
+        <p class="text-muted">
+            Consulte suas respostas, acertos e erros anteriores.
+        </p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Você ainda não possui questões respondidas.
+            Comece a resolver exercícios para construir seu histórico.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Disciplina</th>
+                                <th>Conteúdo</th>
+                                <th>Questão</th>
+                                <th>Sua resposta</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var tentativa in Model)
+                            {
+                                <tr>
+                                    <td class="text-nowrap">
+                                        @tentativa.DataResposta.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @(tentativa.Questao?.Conteudo?.Disciplina?.Nome ?? "Não informado")
+                                    </td>
+
+                                    <td>
+                                        @(tentativa.Questao?.Conteudo?.Nome ?? "Não informado")
+                                    </td>
+
+                                    <td>
+                                        @(tentativa.Questao?.Enunciado ?? "Questão indisponível")
+                                    </td>
+
+                                    <td>
+                                        @(tentativa.Alternativa?.Texto ?? "Não informado")
+                                    </td>
+
+                                    <td>
+                                        @if (tentativa.Acertou)
+                                        {
+                                            <span class="badge bg-success">
+                                                Acertou
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Errou
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Voltar ao início
+        </a>
+    </div>
+
+</div>
